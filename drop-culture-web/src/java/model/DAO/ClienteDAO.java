@@ -7,6 +7,7 @@ package model.DAO;
 import config.ConectaBanco;
 import java.sql.*;
 import java.text.SimpleDateFormat;
+import model.Categoria;
 
 /**
  *
@@ -50,6 +51,46 @@ public class ClienteDAO {
         } catch (SQLException ex) {
             System.out.println("Erro - SQL: " + ex);
             return false;
+        }
+    }
+    
+    public Cliente consultarId(int p_id) throws ClassNotFoundException {
+        Connection conexao = null;
+
+        try {
+            conexao = ConectaBanco.conectar();
+            String sql = "SELECT * FROM cliente WHERE id_cliente = ?";
+
+            PreparedStatement pstm = conexao.prepareStatement(sql);
+            pstm.setInt(1, p_id);
+            ResultSet rs = pstm.executeQuery();
+            // nome, sobrenome, email, telefone, cpf, cep, logradouro,"
+            //"numero, complemento, bairro, cidade, uf, ativo, criado_em, atualizado_em
+            Cliente cli = new Cliente();
+            if (rs.next()) {
+                cli.setId(rs.getInt("id_cliente"));
+                cli.setNome(rs.getString("nome"));
+                cli.setSobrenome(rs.getString("sobrenome"));
+                cli.setEmail(rs.getString("email"));
+                cli.setTelefone(rs.getString("telefone"));
+                cli.setCpf(rs.getString("cpf"));
+                cli.setCep(rs.getString("cep"));
+                cli.setLogradouro(rs.getString("logradouro"));
+                cli.setNumero(rs.getString("numero"));
+                cli.setComplemento(rs.getString("complemento"));
+                cli.setBairro(rs.getString("bairro"));
+                cli.setCidade(rs.getString("cidade"));
+                cli.setUf(rs.getString("uf"));
+                cli.setAtivo(rs.getBoolean("ativo"));
+                cli.setCriado_em(rs.getTimestamp("criado_em"));
+                cli.setAtualizado_em(rs.getTimestamp("atualizado_em"));
+            }
+
+            pstm.close();
+            return cli;
+        } catch (SQLException ex) {
+            System.out.println("Erro - SQL: " + ex);
+            return null;
         }
     }
 
