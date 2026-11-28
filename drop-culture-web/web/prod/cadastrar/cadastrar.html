@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+    <head>
+        <title>Drop Culture - Cadastrar Produto</title>
+        <meta charset="UTF-8">
+    </head>
+    <body>
+        <h2>Gerenciamento de Produtos (CADASTRAR)</h2>
+
+        <form method="post" action="prod_cad.jsp">
+
+            <p>Categoria:
+                <input type="number" name="id_categoria" min="1" required>
+            </p>
+
+            <p>SKU:
+                <input type="text" name="sku" maxlength="40" required>
+            </p>
+
+            <p>Nome:
+                <input type="text" name="nome" maxlength="150" required>
+            </p>
+
+            <p>Marca:
+                <input type="text" name="marca" maxlength="100" required>
+            </p>
+
+            <p>Modelo:
+                <input type="text" name="modelo" maxlength="100" required>
+            </p>
+
+            <p>Tamanho BR:
+                <input type="text" name="tamanho_br" maxlength="10" required>
+            </p>
+
+            <p>Cor:
+                <input type="text" name="cor" maxlength="60">
+            </p>
+
+            <p>Descrição:
+                <textarea name="descricao"></textarea>
+            </p>
+
+            <p>Preço:
+                <input type="number" name="preco" step="0.01" min="0" max="99999999.99" required>
+            </p>
+
+            <p>Estoque:
+                <input type="number" name="estoque" min="0" value="0" required>
+            </p>
+
+            <p>Imagem URL:
+                <input type="text" name="imagem_url" maxlength="255">
+            </p>
+
+            <p>Ativo:
+                <input type="checkbox" name="ativo" checked>
+            </p>
+
+            <p>
+                <input type="submit" value="Processar">
+                <input type="reset" value="Limpar">
+            </p>
+
+        </form>
+    </body>
+</html>
