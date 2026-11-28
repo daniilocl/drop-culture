@@ -220,6 +220,29 @@ public class ClienteDAO {
             return null;
         }         
     }
+    
+    public boolean excluir(int p_id) throws ClassNotFoundException {
+        Connection conexao = null;
+
+        try {
+            conexao = ConectaBanco.conectar();
+            String sql = "DELETE FROM cliente WHERE id_cliente = ?";
+
+            PreparedStatement pstm = conexao.prepareStatement(sql);
+            pstm.setInt(1, p_id);
+            int result = pstm.executeUpdate();
+            pstm.close();
+
+            if (result == 1) {
+                return true;
+            } else {
+                return false;
+            }
+        } catch (SQLException ex) {
+            System.out.println("Erro - SQL: " + ex);
+            return false;
+        }
+    }
 
 }
 
