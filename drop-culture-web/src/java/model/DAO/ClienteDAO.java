@@ -180,7 +180,46 @@ public class ClienteDAO {
             return false;
         }
     }
-
+    
+    public Cliente consultarNome(String p_nome) throws ClassNotFoundException{
+        Connection conexao = null;
+        
+        try{
+            conexao = ConectaBanco.conectar();
+            String sql = "SELECT * FROM cliente WHERE nome = ?";
+            
+            PreparedStatement pstm = conexao.prepareStatement(sql);
+            pstm.setString(1, p_nome);            
+            ResultSet rs = pstm.executeQuery();
+            
+            Cliente cli = new Cliente();
+            if (rs.next()){
+                cli.setId(rs.getInt("id_cliente"));
+                cli.setNome(rs.getString("nome"));
+                cli.setSobrenome(rs.getString("sobrenome"));
+                cli.setEmail(rs.getString("email"));
+                cli.setTelefone(rs.getString("telefone"));
+                cli.setCpf(rs.getString("cpf"));
+                cli.setCep(rs.getString("cep"));
+                cli.setLogradouro(rs.getString("logradouro"));
+                cli.setNumero(rs.getString("numero"));
+                cli.setComplemento(rs.getString("complemento"));
+                cli.setBairro(rs.getString("bairro"));
+                cli.setCidade(rs.getString("cidade"));
+                cli.setUf(rs.getString("uf"));
+                cli.setAtivo(rs.getBoolean("ativo"));
+                cli.setCriado_em(rs.getTimestamp("criado_em"));
+                cli.setAtualizado_em(rs.getTimestamp("atualizado_em"));
+                }
+            
+            pstm.close();            
+            return cli;
+        }
+        catch(SQLException ex){
+            System.out.println("Erro - SQL: " + ex);            
+            return null;
+        }         
+    }
 
 }
 
