@@ -4,6 +4,7 @@
  */
 package model.DAO;
 
+import model.Cliente;
 import config.ConectaBanco;
 import java.sql.*;
 import java.text.SimpleDateFormat;
