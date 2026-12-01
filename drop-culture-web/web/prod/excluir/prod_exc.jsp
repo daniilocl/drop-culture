@@ -1,26 +1,11 @@
-<%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@page import="model.Produto"%>
 <%@page import="model.DAO.ProdutoDAO"%>
-
-<%!
-    // Evita que os textos sejam interpretados como código HTML
-    public String escapar(String texto) {
-        if (texto == null) {
-            return "";
-        }
-
-        return texto.replace("&", "&amp;")
-                    .replace("<", "&lt;")
-                    .replace(">", "&gt;")
-                    .replace("\"", "&quot;")
-                    .replace("'", "&#39;");
-    }
-%>
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
 
 <!DOCTYPE html>
-<html lang="pt-br">
+<html>
     <head>
-        <meta charset="UTF-8">
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
         <title>Drop Culture - Excluir Produto</title>
     </head>
     <body>
@@ -30,23 +15,20 @@
             try {
                 int id = Integer.parseInt(request.getParameter("id_produto"));
 
-                if (id <= 0) {
-                    out.println("<b>ID inválido!</b>");
-                } else {
-                    ProdutoDAO dao = new ProdutoDAO();
-                    Produto prod = dao.consultarId(id);
+                ProdutoDAO prodDAO = new ProdutoDAO();
+                Produto prod = prodDAO.consultarId(id);
 
-                    if (prod != null) {
+                if (prod != null) {
         %>
 
         <p><b>Produto encontrado!</b></p>
 
         <p>ID: <%= prod.getId_produto()%></p>
-        <p>SKU: <%= escapar(prod.getSku())%></p>
-        <p>Nome: <%= escapar(prod.getNome())%></p>
-        <p>Marca: <%= escapar(prod.getMarca())%></p>
-        <p>Modelo: <%= escapar(prod.getModelo())%></p>
-        <p>Tamanho BR: <%= escapar(prod.getTamanho_br())%></p>
+        <p>SKU: <%= prod.getSku()%></p>
+        <p>Nome: <%= prod.getNome()%></p>
+        <p>Marca: <%= prod.getMarca()%></p>
+        <p>Modelo: <%= prod.getModelo()%></p>
+        <p>Tamanho BR: <%= prod.getTamanho_br()%></p>
         <p>Preço: R$ <%= prod.getPreco()%></p>
         <p>Estoque: <%= prod.getEstoque()%></p>
 
@@ -62,21 +44,18 @@
         </form>
 
         <%
-                    } else {
-                        out.println("<b>Produto não encontrado ou erro na consulta!</b>");
-                    }
+                } else {
+                    out.println("<br><b>Produto não encontrado!</b>");
                 }
 
-            } catch (NumberFormatException ex) {
-                out.println("<b>Informe um ID válido!</b>");
-
             } catch (Exception ex) {
-                out.println("<b>Erro ao buscar o produto!</b>");
+                out.println("<br><b>Erro ao buscar o produto!</b>");
                 System.out.println("Erro: " + ex);
             }
         %>
 
-        <p><a href="excluir.html">Voltar</a></p>
+        <br><br>
+        <a href="excluir.html">Voltar</a>
 
     </body>
 </html>
