@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Html.html to edit this template
+-->
+<html>
+    <head>
+        <title>Drop Culture - Cadastrar Vendedor</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <h2>Gerenciamento de Vendedores (CADASTRAR)</h2>
+        <form method="post" action="vend_cad.jsp">
+            <p>Nome <input type="text" name="nome" required></p>
+            <p>Sobrenome <input type="text" name="sobrenome" required></p>
+            <p>E-mail <input type="email" name="email" required></p>
+            <p>Telefone <input type="text" name="telefone"></p>
+            <p>Matrícula <input type="text" name="matricula" required></p>
+            <p>Cargo <input type="text" name="cargo"></p>
+            <p>Data de admissão <input type="date" name="data_admissao"></p>
+            <p>Turno <input type="text" name="turno"></p>
+            <p>Ativo <input type="checkbox" name="ativo" value="true" checked></p>
+            <p>Observações <input type="text" name="observacoes"></p>
+            <p>
+                <input type="submit" value="Processar">
+                <input type="reset" value="Limpar">
+            </p>
+        </form>
+        <br>
+        <a href="../index.html">Voltar</a>
+    </body>
+</html>
