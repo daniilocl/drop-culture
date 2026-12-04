@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Html.html to edit this template
+-->
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Drop Culture - Cadastrar Pedido</title>
+  </head>
+  <body>
+    <h2>Cadastrar Pedido</h2>
+    <form method="post" action="ped_cad.jsp">
+      <p>
+        <label>
+          ID do cliente
+          <input type="number" name="id_cliente" required min="1" />
+        </label>
+      </p>
+      <p>
+        <label>
+          ID do vendedor
+          <input type="number" name="id_vendedor" required min="1" />
+        </label>
+      </p>
+      <p>
+        <label>
+          Numero do pedido
+          <input type="text" name="numero_pedido" required maxlength="30" />
+        </label>
+      </p>
+      <p>
+        <label>
+          Status
+          <input type="text" name="status" required value="PENDENTE" maxlength="30" />
+        </label>
+      </p>
+      <p>
+        <label>
+          Forma de pagamento
+          <input type="text" name="forma_pagamento" maxlength="40" />
+        </label>
+      </p>
+      <p>
+        <label>
+          Observacoes
+          <input type="text" name="observacoes" />
+        </label>
+      </p>
+      <p>
+        <button type="submit">Processar</button>
+        <button type="reset">Limpar</button>
+      </p>
+    </form>
+    <p><a href="../index.html">Voltar ao modulo</a></p>
+  </body>
+</html>

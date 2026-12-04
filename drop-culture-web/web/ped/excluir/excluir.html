@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Html.html to edit this template
+-->
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Drop Culture - Excluir Pedido</title>
+  </head>
+  <body>
+    <h2>Excluir Pedido</h2>
+    <p>Atencao: a exclusao tambem remove todos os itens vinculados.</p>
+    <form method="post" action="ped_ex.jsp">
+      <p>
+        <label>
+          ID do registro
+          <input type="number" name="id" required min="1" />
+        </label>
+      </p>
+      <p>
+        <button type="submit">Excluir definitivamente</button>
+        <button type="reset">Limpar</button>
+      </p>
+    </form>
+    <p><a href="../index.html">Voltar ao modulo</a></p>
+  </body>
+</html>

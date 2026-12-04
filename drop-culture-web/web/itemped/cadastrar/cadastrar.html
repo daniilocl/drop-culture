@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Html.html to edit this template
+-->
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Drop Culture - Cadastrar ItemPedido</title>
+  </head>
+  <body>
+    <h2>Cadastrar ItemPedido</h2>
+    <p>
+      O SKU, o nome e o preco sao copiados automaticamente do Produto. O total do pedido sera
+      atualizado.
+    </p>
+    <form method="post" action="item_cad.jsp">
+      <p>
+        <label>
+          ID do pedido
+          <input type="number" name="id_pedido" required min="1" />
+        </label>
+      </p>
+      <p>
+        <label>
+          ID do produto
+          <input type="number" name="id_produto" required min="1" />
+        </label>
+      </p>
+      <p>
+        <label>
+          Quantidade
+          <input type="number" name="quantidade" required min="1" />
+        </label>
+      </p>
+      <p>
+        <label>
+          Desconto por unidade (R$)
+          <input type="number" name="desconto_unitario" required min="0" step="0.01" value="0.00" />
+        </label>
+      </p>
+      <p>
+        <button type="submit">Processar</button>
+        <button type="reset">Limpar</button>
+      </p>
+    </form>
+    <p><a href="../index.html">Voltar ao modulo</a></p>
+  </body>
+</html>
