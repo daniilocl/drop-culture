@@ -1,26 +1,11 @@
-<%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@page import="model.Produto"%>
 <%@page import="model.DAO.ProdutoDAO"%>
-
-<%!
-    // Evita que os textos sejam interpretados como código HTML
-    public String escapar(String texto) {
-        if (texto == null) {
-            return "";
-        }
-
-        return texto.replace("&", "&amp;")
-                    .replace("<", "&lt;")
-                    .replace(">", "&gt;")
-                    .replace("\"", "&quot;")
-                    .replace("'", "&#39;");
-    }
-%>
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
 
 <!DOCTYPE html>
-<html lang="pt-br">
+<html>
     <head>
-        <meta charset="UTF-8">
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
         <title>Drop Culture - Alterar Produto</title>
     </head>
     <body>
@@ -30,13 +15,10 @@
             try {
                 int id = Integer.parseInt(request.getParameter("id_produto"));
 
-                if (id <= 0) {
-                    out.println("<b>ID inválido!</b>");
-                } else {
-                    ProdutoDAO dao = new ProdutoDAO();
-                    Produto prod = dao.consultarId(id);
+                ProdutoDAO prodDAO = new ProdutoDAO();
+                Produto prod = prodDAO.consultarId(id);
 
-                    if (prod != null) {
+                if (prod != null) {
         %>
 
         <form method="post" action="prod_alt_ctrl.jsp">
@@ -53,36 +35,37 @@
 
             <p>SKU:
                 <input type="text" name="sku"
-                       value="<%= escapar(prod.getSku())%>" maxlength="40" required>
+                       value="<%= prod.getSku()%>" maxlength="40" required>
             </p>
 
             <p>Nome:
                 <input type="text" name="nome"
-                       value="<%= escapar(prod.getNome())%>" maxlength="150" required>
+                       value="<%= prod.getNome()%>" maxlength="150" required>
             </p>
 
             <p>Marca:
                 <input type="text" name="marca"
-                       value="<%= escapar(prod.getMarca())%>" maxlength="100" required>
+                       value="<%= prod.getMarca()%>" maxlength="100" required>
             </p>
 
             <p>Modelo:
                 <input type="text" name="modelo"
-                       value="<%= escapar(prod.getModelo())%>" maxlength="100" required>
+                       value="<%= prod.getModelo()%>" maxlength="100" required>
             </p>
 
             <p>Tamanho BR:
                 <input type="text" name="tamanho_br"
-                       value="<%= escapar(prod.getTamanho_br())%>" maxlength="10" required>
+                       value="<%= prod.getTamanho_br()%>" maxlength="10" required>
             </p>
 
             <p>Cor:
                 <input type="text" name="cor"
-                       value="<%= escapar(prod.getCor())%>" maxlength="60">
+                       value="<%= prod.getCor() == null ? "" : prod.getCor()%>"
+                       maxlength="60">
             </p>
 
             <p>Descrição:
-                <textarea name="descricao"><%= escapar(prod.getDescricao())%></textarea>
+                <textarea name="descricao"><%= prod.getDescricao() == null ? "" : prod.getDescricao()%></textarea>
             </p>
 
             <p>Preço:
@@ -98,7 +81,8 @@
 
             <p>Imagem URL:
                 <input type="text" name="imagem_url"
-                       value="<%= escapar(prod.getImagem_url())%>" maxlength="255">
+                       value="<%= prod.getImagem_url() == null ? "" : prod.getImagem_url()%>"
+                       maxlength="255">
             </p>
 
             <p>Ativo:
@@ -114,21 +98,18 @@
         </form>
 
         <%
-                    } else {
-                        out.println("<b>Produto não encontrado ou erro na consulta!</b>");
-                    }
+                } else {
+                    out.println("<br><b>Produto não encontrado!</b>");
                 }
 
-            } catch (NumberFormatException ex) {
-                out.println("<b>Informe um ID válido!</b>");
-
             } catch (Exception ex) {
-                out.println("<b>Erro ao buscar o produto!</b>");
+                out.println("<br><b>Erro ao buscar o produto!</b>");
                 System.out.println("Erro: " + ex);
             }
         %>
 
-        <p><a href="alterar.html">Voltar</a></p>
+        <br><br>
+        <a href="alterar.html">Voltar</a>
 
     </body>
 </html>

@@ -1,0 +1,567 @@
+/* Cores da Drop Culture */
+:root {
+    --branco: #FFFFFF;
+    --off-white: #F2F2EF;
+    --verde: #4E5D3C;
+    --escuro: #15160A;
+    --cinza: #74776D;
+    --borda: #DFE1D9;
+    --sidebar-width: 255px;
+
+    --bs-body-font-family: 'Space Grotesk', Arial, sans-serif;
+    --bs-body-bg: var(--off-white);
+    --bs-body-color: var(--escuro);
+    --bs-border-color: var(--borda);
+    --bs-primary: var(--verde);
+    --bs-primary-rgb: 78, 93, 60;
+}
+
+/* Configurações gerais */
+body {
+    min-height: 100vh;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid #82966C;
+    outline-offset: 3px;
+}
+
+/* Estrutura do painel */
+.admin-layout {
+    display: grid;
+    grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+    min-height: 100vh;
+    transition: grid-template-columns 0.35s ease;
+}
+
+.admin-layout.collapsed {
+    --sidebar-width: 80px;
+}
+
+/* Menu lateral */
+.sidebar {
+    position: sticky;
+    top: 0;
+
+    height: 100vh;
+    padding: 25px 18px;
+
+    background-color: var(--escuro);
+    color: var(--branco);
+
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+/* Logo e identificação */
+.sidebar-brand {
+    padding-bottom: 35px;
+    margin-bottom: 25px;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.brand-logo {
+    width: 145px;
+    height: 110px;
+
+    background-color: var(--off-white);
+}
+
+.brand-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.brand-label {
+    margin-top: 18px;
+
+    color: #B5C0A9;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+/* Navegação lateral */
+.nav-label {
+    padding-left: 13px;
+    margin-bottom: 13px;
+
+    color: #92988A;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.8px;
+}
+
+.sidebar .nav-item {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    width: 100%;
+    min-height: 48px;
+    padding: 13px 15px;
+
+    border: none;
+    border-radius: 0;
+    background-color: transparent;
+    color: #C8CCC1;
+
+    text-align: left;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+
+    transition: background-color 0.25s ease,
+                color 0.25s ease;
+}
+
+.sidebar .nav-item i {
+    flex-shrink: 0;
+    font-size: 19px;
+}
+
+.sidebar .nav-item:hover {
+    background-color: rgba(255, 255, 255, 0.06);
+    color: var(--branco);
+}
+
+.sidebar .nav-item.active {
+    background-color: var(--verde);
+    color: var(--branco);
+}
+
+.sidebar .nav-item.active::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 3px;
+    height: 100%;
+
+    background-color: #A6BA90;
+}
+
+/* Rodapé do menu */
+.sidebar-footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Menu retraído */
+.collapsed .sidebar {
+    padding-left: 12px;
+    padding-right: 12px;
+}
+
+.collapsed .brand-logo {
+    width: 52px;
+    height: 60px;
+}
+
+.collapsed .brand-label,
+.collapsed .nav-label,
+.collapsed .nav-item span {
+    display: none;
+}
+
+.collapsed .nav-item {
+    justify-content: center;
+    padding: 13px 0;
+}
+
+/* Conteúdo principal */
+.admin-content {
+    min-width: 0;
+    min-height: 100vh;
+}
+
+/* Barra superior */
+.admin-header {
+    min-height: 85px;
+    padding: 18px 4%;
+
+    background-color: var(--branco);
+    border-bottom: 1px solid var(--borda);
+}
+
+.header-left span {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.toggle-sidebar {
+    border: none;
+    color: var(--escuro);
+    font-size: 23px;
+}
+
+.toggle-sidebar:hover {
+    color: var(--verde);
+}
+
+/* Identificação do administrador */
+.profile-info strong {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.profile-info span {
+    margin-top: 3px;
+
+    color: var(--cinza);
+    font-size: 11px;
+}
+
+.profile-icon {
+    width: 43px;
+    height: 43px;
+
+    background-color: var(--off-white);
+    border: 1px solid var(--borda);
+
+    color: var(--verde);
+    font-size: 21px;
+}
+
+/* Área administrativa */
+.admin-main {
+    padding: 45px 4%;
+}
+
+.admin-section {
+    display: none;
+}
+
+.admin-section.active {
+    display: block;
+    animation: sectionEnter 0.4s ease both;
+}
+
+/* Títulos das seções */
+.section-heading {
+    margin-bottom: 35px;
+}
+
+.section-label {
+    display: inline-block;
+    margin-bottom: 14px;
+
+    color: var(--verde);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.section-heading h1 {
+    margin: 0;
+
+    font-size: clamp(35px, 4vw, 54px);
+    font-weight: 700;
+    letter-spacing: -2px;
+    line-height: 1.1;
+}
+
+.section-heading p {
+    margin-top: 12px;
+    margin-bottom: 0;
+
+    color: var(--cinza);
+    font-size: 15px;
+}
+
+/* Cards do dashboard */
+.dashboard-card {
+    gap: 25px;
+    padding: 25px;
+
+    background-color: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 0;
+    color: var(--escuro);
+
+    text-align: left;
+    cursor: pointer;
+
+    transition: border-color 0.25s ease,
+                transform 0.25s ease;
+}
+
+.dashboard-card:hover {
+    border-color: var(--verde);
+    transform: translateY(-4px);
+}
+
+.card-top,
+.card-bottom {
+    width: 100%;
+    gap: 12px;
+}
+
+.card-top span {
+    color: var(--cinza);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.card-top i {
+    color: var(--verde);
+    font-size: 23px;
+}
+
+.card-number {
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.card-bottom {
+    padding-top: 17px;
+    margin-top: auto;
+
+    border-top: 1px solid var(--borda);
+
+    color: var(--verde);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Blocos administrativos */
+.admin-panel {
+    background-color: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 0;
+}
+
+.admin-panel .card-body {
+    padding: 30px;
+}
+
+.admin-panel h2 {
+    margin: 0;
+
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+}
+
+.admin-panel p {
+    margin-top: 8px;
+    margin-bottom: 0;
+
+    color: var(--cinza);
+    font-size: 13px;
+}
+
+/* Botões personalizados */
+.action-button {
+    --bs-btn-color: var(--branco);
+    --bs-btn-bg: var(--verde);
+    --bs-btn-border-color: var(--verde);
+
+    --bs-btn-hover-color: var(--branco);
+    --bs-btn-hover-bg: var(--escuro);
+    --bs-btn-hover-border-color: var(--escuro);
+
+    --bs-btn-active-color: var(--branco);
+    --bs-btn-active-bg: var(--escuro);
+    --bs-btn-active-border-color: var(--escuro);
+
+    --bs-btn-focus-shadow-rgb: 78, 93, 60;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 14px 20px;
+
+    border-radius: 0;
+
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* Operações dos CRUDs */
+.operation-list {
+    --bs-list-group-bg: var(--branco);
+    --bs-list-group-color: var(--escuro);
+    --bs-list-group-border-color: var(--borda);
+    --bs-list-group-action-color: var(--escuro);
+    --bs-list-group-action-hover-bg: var(--off-white);
+    --bs-list-group-action-hover-color: var(--escuro);
+    --bs-list-group-action-active-bg: var(--off-white);
+}
+
+.operation-list .list-group-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    padding: 20px 12px;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    transition: background-color 0.25s ease,
+                padding 0.25s ease;
+}
+
+.operation-list .list-group-item:hover {
+    padding-left: 20px;
+}
+
+.operation-list i {
+    color: var(--verde);
+    font-size: 19px;
+}
+
+.operation-list i:last-child {
+    margin-left: auto;
+    font-size: 13px;
+}
+
+/* Área de operações */
+.crud-header h2 {
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+}
+
+#crud-frame {
+    display: block;
+    min-height: 650px;
+    height: 75vh;
+
+    background-color: var(--branco);
+    border: 1px solid var(--borda);
+}
+
+/* Rodapé */
+.admin-footer {
+    padding: 22px 4%;
+
+    border-top: 1px solid var(--borda);
+
+    color: var(--cinza);
+    font-size: 11px;
+}
+
+/* Transição entre as seções */
+@keyframes sectionEnter {
+
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Telas menores */
+@media (max-width: 768px) {
+
+    .admin-layout {
+        --sidebar-width: 190px;
+    }
+
+    .admin-layout.collapsed {
+        --sidebar-width: 65px;
+    }
+
+    .sidebar {
+        padding: 20px 10px;
+    }
+
+    .collapsed .sidebar {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+    .collapsed .brand-logo {
+        width: 48px;
+    }
+
+    .brand-logo {
+        width: 120px;
+        height: 90px;
+    }
+
+    .brand-label {
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+
+    .sidebar .nav-item {
+        gap: 10px;
+        font-size: 12px;
+    }
+
+    .admin-main {
+        padding: 30px 5%;
+    }
+
+    .dashboard-card {
+        padding: 20px;
+    }
+
+    .admin-panel .card-body {
+        padding: 20px;
+    }
+
+    .admin-profile .profile-info {
+        display: none !important;
+    }
+
+    .header-left span {
+        font-size: 12px;
+    }
+
+    .crud-header h2 {
+        font-size: 19px;
+    }
+
+    #crud-frame {
+        min-height: 600px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .header-left span {
+        display: none;
+    }
+
+    .section-heading h1 {
+        font-size: 32px;
+    }
+
+    .section-heading p {
+        font-size: 13px;
+    }
+
+    .quick-actions {
+        flex-direction: column;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

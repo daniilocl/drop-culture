@@ -1,48 +1,33 @@
-<%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@page import="model.DAO.ProdutoDAO"%>
-
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <html lang="pt-br">
     <head>
         <meta charset="UTF-8">
-        <title>Drop Culture - Exclusão de Produto</title>
+        <title>Drop Culture - Excluir</title>
     </head>
     <body>
         <h2>Controle de Produtos (EXCLUIR)</h2>
-
         <%
             try {
-                if (!"POST".equals(request.getMethod())) {
-                    out.println("<b>Operação inválida!</b>");
-                } else {
+                if ("POST".equals(request.getMethod())) {
                     int id = Integer.parseInt(request.getParameter("id_produto"));
-
-                    if (id <= 0) {
-                        out.println("<b>ID inválido!</b>");
+                    ProdutoDAO prodDAO = new ProdutoDAO();
+                    if (prodDAO.excluir(id) == true) {
+                        out.println("<b>Produto excluído com sucesso!!!</b>");
                     } else {
-                        ProdutoDAO dao = new ProdutoDAO();
-
-                        if (dao.excluir(id)) {
-                            out.println("<b>Produto excluído com sucesso!!!</b>");
-                        } else {
-                            out.println("<b>Não foi possível excluir o produto!</b>");
-                            out.println("<p>Verifique se o produto existe ou se está vinculado a algum pedido.</p>");
-                        }
+                        out.println("<b>Produto NÃO excluído!</b>");
+                        out.println("<p>Verifique se o produto existe ou se está vinculado a algum pedido.</p>");
                     }
+                } else {
+                    out.println("<b>Operação inválida!</b>");
                 }
-
-            } catch (NumberFormatException ex) {
-                out.println("<b>Informe um ID válido!</b>");
-
             } catch (Exception ex) {
                 out.println("<b>Erro na exclusão do produto!</b>");
                 System.out.println("Erro: " + ex);
             }
         %>
-
-        <p><a href="excluir.html">Voltar</a></p>
-
         <p><a href="../consulta_geral/prod_cons_geral.jsp">Consultar produtos</a></p>
-
+        <p><a href="excluir.html">Voltar</a></p>
     </body>
 </html>
