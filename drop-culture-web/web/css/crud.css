@@ -1,0 +1,223 @@
+/* Cores da Drop Culture */
+:root {
+    --branco: #FFFFFF;
+    --off-white: #F2F2EF;
+    --verde: #4E5D3C;
+    --escuro: #15160A;
+    --cinza: #74776D;
+    --borda: #DFE1D9;
+
+    --bs-body-font-family: 'Space Grotesk', Arial, sans-serif;
+    --bs-body-bg: var(--off-white);
+    --bs-body-color: var(--escuro);
+    --bs-border-color: var(--borda);
+}
+
+/* Estrutura das paginas */
+body {
+    min-height: 100vh;
+    padding: 30px;
+}
+
+.crud-container {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Identificacao da pagina */
+.crud-heading {
+    margin-bottom: 25px;
+}
+
+.crud-label {
+    display: block;
+    margin-bottom: 10px;
+
+    color: var(--verde);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.crud-heading h1 {
+    margin-bottom: 10px;
+
+    font-size: clamp(26px, 4vw, 38px);
+    font-weight: 700;
+    letter-spacing: -1.5px;
+}
+
+.crud-heading p {
+    margin-bottom: 0;
+
+    color: var(--cinza);
+    font-size: 14px;
+}
+
+/* Painel dos formularios */
+.crud-panel {
+    background-color: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 0;
+}
+
+.crud-panel .card-body {
+    padding: 30px;
+}
+
+/* Campos dos formularios */
+.form-label {
+    color: var(--escuro);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.form-control,
+.form-select {
+    min-height: 44px;
+    padding: 11px 14px;
+
+    background-color: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 0;
+
+    color: var(--escuro);
+    font-size: 14px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: var(--branco);
+    border-color: var(--verde);
+
+    box-shadow: 0 0 0 3px rgba(78, 93, 60, 0.10);
+}
+
+.form-control::placeholder {
+    color: #92988A;
+}
+
+textarea.form-control {
+    min-height: 110px;
+    resize: vertical;
+}
+
+/* Campos de selecao */
+.form-check-input {
+    border-color: var(--borda);
+}
+
+.form-check-input:checked {
+    background-color: var(--verde);
+    border-color: var(--verde);
+}
+
+.form-check-input:focus {
+    border-color: var(--verde);
+    box-shadow: 0 0 0 3px rgba(78, 93, 60, 0.10);
+}
+
+.form-check-label {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Botoes principais */
+.btn {
+    padding: 12px 22px;
+
+    border-radius: 0;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: background-color 0.25s ease,
+                color 0.25s ease;
+}
+
+.btn-primary {
+    --bs-btn-color: var(--branco);
+    --bs-btn-bg: var(--verde);
+    --bs-btn-border-color: var(--verde);
+
+    --bs-btn-hover-color: var(--branco);
+    --bs-btn-hover-bg: var(--escuro);
+    --bs-btn-hover-border-color: var(--escuro);
+
+    --bs-btn-active-color: var(--branco);
+    --bs-btn-active-bg: var(--escuro);
+    --bs-btn-active-border-color: var(--escuro);
+
+    --bs-btn-focus-shadow-rgb: 78, 93, 60;
+}
+
+.btn-outline-secondary {
+    --bs-btn-color: var(--escuro);
+    --bs-btn-border-color: var(--borda);
+
+    --bs-btn-hover-color: var(--escuro);
+    --bs-btn-hover-bg: var(--off-white);
+    --bs-btn-hover-border-color: var(--verde);
+
+    --bs-btn-active-color: var(--escuro);
+    --bs-btn-active-bg: var(--off-white);
+    --bs-btn-active-border-color: var(--verde);
+}
+
+/* Separacao dos botoes */
+.crud-actions {
+    padding-top: 25px;
+    margin-top: 25px;
+
+    border-top: 1px solid var(--borda);
+}
+
+/* Tabelas de consulta */
+.table {
+    --bs-table-bg: var(--branco);
+    --bs-table-color: var(--escuro);
+    --bs-table-border-color: var(--borda);
+    --bs-table-striped-bg: var(--off-white);
+    --bs-table-hover-bg: #E9EBE4;
+
+    margin-bottom: 0;
+    font-size: 13px;
+}
+
+.table thead th {
+    padding: 15px;
+
+    background-color: var(--escuro);
+    color: var(--branco);
+
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.table tbody td {
+    padding: 15px;
+    vertical-align: middle;
+}
+
+/* Mensagens de retorno */
+.alert {
+    border-radius: 0;
+    font-size: 14px;
+}
+
+/* Telas menores */
+@media (max-width: 768px) {
+
+    body {
+        padding: 15px;
+    }
+
+    .crud-panel .card-body {
+        padding: 20px;
+    }
+
+    .crud-actions .btn {
+        width: 100%;
+    }
+}

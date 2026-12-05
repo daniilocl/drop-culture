@@ -3,22 +3,29 @@
 Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
 Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Html.html to edit this template
 -->
-<html>
+<html lang="pt-BR">
     <head>
         <title>Drop Culture - Alterar Vendedor</title>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/crud.css" rel="stylesheet">
     </head>
     <body>
-        <h2>Gerenciamento de Vendedores (CONSULTAR para ALTERAR)</h2>
+        <main class="container-fluid crud-container px-0">
+        <div class="crud-heading"><span class="crud-label">DROP CULTURE / VENDEDORES</span><h1>Buscar vendedor para alterar.</h1></div>
+        <div class="card crud-panel"><div class="card-body">
         <form method="post" action="vend_cons_id_alt.jsp">
-            <p>Identificador <input type="number" name="id" required></p>
-            <p>
-                <input type="submit" value="Consultar">
-                <input type="reset" value="Limpar">
-            </p>
+            <div class="row g-4">
+            <div class="col-12 col-md-6"><label class="form-label" for="id">Identificador</label><input class="form-control" id="id" type="number" name="id" required></div>
+            </div><div class="crud-actions d-flex flex-wrap gap-3"><input class="btn btn-primary" type="submit" value="Consultar">
+                <input class="btn btn-outline-secondary" type="reset" value="Limpar">
+            </div>
         </form>
         <br>
-        <a href="../index.html">Voltar</a>
+        <a class="btn btn-outline-secondary mt-3" href="../index.html">Voltar</a>
+        </div></div>
+        </main>
     </body>
 </html>

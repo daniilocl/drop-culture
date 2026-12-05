@@ -4,7 +4,7 @@
     Author     : daniilocl
 --%>
 
-<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@page import="model.ItemPedido"%>
 <%@page import="model.DAO.ItemPedidoDAO"%>
 <%@page import="java.math.BigDecimal"%>
@@ -14,9 +14,19 @@
   <head>
     <meta charset="UTF-8" />
     <title>Drop Culture - Alterar ItemPedido</title>
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../../css/crud.css">
   </head>
   <body>
-    <h2>Alterar ItemPedido</h2>
+    <main class="container-fluid crud-container px-0">
+      <div class="crud-heading">
+        <span class="crud-label">DROP CULTURE / ITENS DE PEDIDO</span>
+        <h1>Alterar item de pedido</h1>
+      </div>
+      <div class="card crud-panel"><div class="card-body">
     <%
         request.setCharacterEncoding("UTF-8");
         try {
@@ -28,18 +38,20 @@
             i.setDesconto_unitario(new BigDecimal(request.getParameter("desconto_unitario")));
             if (new ItemPedidoDAO().alterar(i)) {
     %>
-    <p><b>Item atualizado. Totais recalculados!</b></p>
-    <p><a href="../../ped/consultar/ped_cons_id.jsp?id=<%=i.getId_pedido()%>">Ver pedido</a></p>
+    <div class="alert alert-success" role="status">Item atualizado. Totais recalculados!</div>
+    <p><a class="btn btn-outline-secondary" href="../../ped/consultar/ped_cons_id.jsp?id=<%=i.getId_pedido()%>">Ver pedido</a></p>
     <%
             } else {
     %>
-    <p><b>Item nao alterado. Confira os campos e o desconto.</b></p>
+    <div class="alert alert-warning" role="alert">Item nao alterado. Confira os campos e o desconto.</div>
     <%
             }
         } catch (Exception ex) {
-            out.println("<p><b>Dados invalidos ou erro: " + "Confira os dados informados." + "</b></p>");
+            out.println("<div class=\"alert alert-danger\" role=\"alert\">Dados invalidos ou erro: Confira os dados informados.</div>");
         }
     %>
-    <p><a href="alterar.html">Voltar</a></p>
+    <p><a class="btn btn-outline-secondary" href="alterar.html">Voltar</a></p>
+      </div></div>
+    </main>
   </body>
 </html>

@@ -13,50 +13,41 @@
 <%@page import="java.util.List"%>
 <%@page import="java.util.ArrayList"%>
 
-<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>Cadastro de Clientes</title>
-    </head>
-    <body>
-
-            <h2>Cadastro de Clientes - Consultar Geral</h2>
-            <%
-                request.setCharacterEncoding("UTF-8");
-
-                //Consultar Geral
-                ClienteDAO cliDAO = new ClienteDAO();
-
-                // Instância obj.
-                List<Cliente> lstCli = new ArrayList<>();
-                lstCli = cliDAO.consultarGeral();
-
-                out.println("<br> <b>Lista Simples Geral (Registros)</b> ");
-
-                int nreg=0;
-                for(int i=0; i<=lstCli.size()-1 ;i++){
-                    out.println("<br><br> <b>#</b> " + (i+1));
-                    out.println("<br> <b>Identificador.....:</b> " + lstCli.get(i).getCod());
-                    out.println("<br> <b>Nome.............:</b> " + lstCli.get(i).getNome());
-                    out.println("<br> <b>Sobrenome.......:</b> " + lstCli.get(i).getSobrenome());
-                    out.println("<br> <b>E-mail..........:</b> " + lstCli.get(i).getEmail());
-                    out.println("<br> <b>Telefone........:</b> " + lstCli.get(i).getTelefone());
-                    out.println("<br> <b>CPF.............:</b> " + lstCli.get(i).getCpf());
-                    out.println("<br> <b>CEP.............:</b> " + lstCli.get(i).getCep());
-                    out.println("<br> <b>Logradouro......:</b> " + lstCli.get(i).getLogradouro());
-                    out.println("<br> <b>Número..........:</b> " + lstCli.get(i).getNumero());
-                    out.println("<br> <b>Complemento....:</b> " + lstCli.get(i).getComplemento());
-                    out.println("<br> <b>Bairro..........:</b> " + lstCli.get(i).getBairro());
-                    out.println("<br> <b>Cidade..........:</b> " + lstCli.get(i).getCidade());
-                    out.println("<br> <b>UF..............:</b> " + lstCli.get(i).getUf());
-                    out.println("<br> <b>Ativo...........:</b> " + lstCli.get(i).getAtivo());
-                    nreg++;
-                }
-
-                out.println("<br><br> <b>Total de Registros</b>: " + nreg);
-            %>
-
-    </body>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drop Culture - Listar clientes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="../../css/crud.css" rel="stylesheet">
+</head>
+<body>
+    <main class="container-fluid crud-container px-0">
+        <div class="crud-heading">
+            <span class="crud-label">DROP CULTURE / CLIENTES</span>
+            <h1>Listar clientes.</h1>
+            <p>Consulte os clientes cadastrados.</p>
+        </div>
+        <div class="card crud-panel">
+            <div class="card-body">
+<%
+    ClienteDAO cliDAO = new ClienteDAO();
+    List<Cliente> lstCli = cliDAO.consultarGeral();
+    if (lstCli != null && lstCli.size() > 0) {
+%>
+<div class="table-responsive"><table class="table table-striped table-hover align-middle"><thead><tr><th scope="col">ID</th><th scope="col">Nome</th><th scope="col">Sobrenome</th><th scope="col">E-mail</th><th scope="col">Telefone</th><th scope="col">CPF</th><th scope="col">CEP</th><th scope="col">Logradouro</th><th scope="col">Número</th><th scope="col">Complemento</th><th scope="col">Bairro</th><th scope="col">Cidade</th><th scope="col">UF</th><th scope="col">Status</th></tr></thead><tbody>
+<% for (int i = 0; i < lstCli.size(); i++) { Cliente cli = lstCli.get(i); %>
+<tr><td><%= cli.getId() %></td><td><%= (cli.getNome() == null ? "" : cli.getNome()).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;").replace("'", "&#39;") %></td><td><%= (cli.getSobrenome() == null ? "" : cli.getSobrenome()).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;").replace("'", "&#39;") %></td><td><%= (cli.getEmail() == null ? "" : cli.getEmail()).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;").replace("'", "&#39;") %></td><td><%= (cli.getTelefone() == null ? "" : cli.getTelefone()).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;").replace("'", "&#39;") %></td><td><%= (cli.getCpf() == null ? "" : cli.getCpf()).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;").replace("'", "&#39;") %></td><td><%= (cli.getCep() == null ? "" : cli.getCep()).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;").replace("'", "&#39;") %></td><td><%= (cli.getLogradouro() == null ? "" : cli.getLogradouro()).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;").replace("'", "&#39;") %></td><td><%= (cli.getNumero() == null ? "" : cli.getNumero()).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;").replace("'", "&#39;") %></td><td><%= (cli.getComplemento() == null ? "" : cli.getComplemento()).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;").replace("'", "&#39;") %></td><td><%= (cli.getBairro() == null ? "" : cli.getBairro()).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;").replace("'", "&#39;") %></td><td><%= (cli.getCidade() == null ? "" : cli.getCidade()).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;").replace("'", "&#39;") %></td><td><%= (cli.getUf() == null ? "" : cli.getUf()).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;").replace("'", "&#39;") %></td><td><%= cli.isAtivo() ? "Ativo" : "Inativo" %></td></tr>
+<% } %>
+</tbody></table></div>
+<p class="mt-3">Total de clientes: <%= lstCli.size() %></p>
+<% } else { %><div class="alert alert-warning" role="alert">Nenhum cliente encontrado ou erro na consulta.</div><% } %><div class="crud-actions d-flex flex-wrap gap-3"><a class="btn btn-outline-secondary" href="../cadastrar/index.html">Cadastrar cliente</a></div>
+            </div>
+        </div>
+    </main>
+</body>
 </html>

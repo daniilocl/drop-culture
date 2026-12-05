@@ -6,21 +6,33 @@
 
 <%@page import="model.Cliente"%>
 <%@page import="model.DAO.ClienteDAO"%>
-<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>Drop Culture</title>
-    </head>
-    <body>
-        <h2>Controle de Clientes (CTRL) - Alterar</h2>
-        <%
-            request.setCharacterEncoding("UTF-8"); //Encoding "UTF-8"
-        
-            // Instância obj. / Entrada, origem: do form de alteração
-            Cliente cli = new Cliente();
-            cli.setId_cliente(Integer.parseInt(request.getParameter("id")));
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drop Culture - Resultado da alteração</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="../../css/crud.css" rel="stylesheet">
+</head>
+<body>
+    <main class="container-fluid crud-container px-0">
+        <div class="crud-heading">
+            <span class="crud-label">DROP CULTURE / CLIENTES</span>
+            <h1>Resultado da alteração.</h1>
+            <p>Acompanhe o retorno da operação.</p>
+        </div>
+        <div class="card crud-panel">
+            <div class="card-body">
+<%
+    request.setCharacterEncoding("UTF-8");
+    if ("POST".equals(request.getMethod())) {
+        try {
+Cliente cli = new Cliente();
+            cli.setId(Integer.parseInt(request.getParameter("id")));
             cli.setNome(request.getParameter("nome"));
             cli.setSobrenome(request.getParameter("sobrenome"));
             cli.setEmail(request.getParameter("email"));
@@ -35,30 +47,26 @@
             cli.setUf(request.getParameter("uf"));
             cli.setAtivo(request.getParameter("ativo") != null);
         
-            // SALVAR - GRAVAR a alteração
+            
             ClienteDAO cliDAO = new ClienteDAO();
-            
-            if (cliDAO.alterar(cli) == true) {
-                out.println("<br> <b>Cliente alterado com sucesso!!!</b> ");
-            } else {
-                out.println("<br> <b>Cliente NÃO alterado!</b> ");
-            }
-            
-            // Saída / Processamento
-            out.println("<br> <b>Identificador.....:</b> " + cli.getId_cliente());
-            out.println("<br> <b>Nome..............:</b> " + cli.getNome());
-            out.println("<br> <b>Sobrenome.........:</b> " + cli.getSobrenome());
-            out.println("<br> <b>E-mail............:</b> " + cli.getEmail());
-            out.println("<br> <b>Telefone..........:</b> " + cli.getTelefone());
-            out.println("<br> <b>CPF...............:</b> " + cli.getCpf());
-            out.println("<br> <b>CEP...............:</b> " + cli.getCep());
-            out.println("<br> <b>Logradouro........:</b> " + cli.getLogradouro());
-            out.println("<br> <b>Número............:</b> " + cli.getNumero());
-            out.println("<br> <b>Complemento.......:</b> " + cli.getComplemento());
-            out.println("<br> <b>Bairro............:</b> " + cli.getBairro());
-            out.println("<br> <b>Cidade............:</b> " + cli.getCidade());
-            out.println("<br> <b>UF................:</b> " + cli.getUf());
-            out.println("<br> <b>Ativo.............:</b> " + cli.isAtivo());
-        %>
-    </body>
+            if (cliDAO.alterar(cli)) {
+%>
+<div class="alert alert-success" role="alert">Cliente alterado com sucesso!</div>
+<%          } else { %>
+<div class="alert alert-danger" role="alert">Cliente não alterado. Verifique os dados informados.</div>
+<%          }
+        } catch (Exception ex) {
+            System.out.println("Erro: " + ex);
+%>
+<div class="alert alert-danger" role="alert">Não foi possível concluir a operação.</div>
+<%      }
+    } else { %>
+<div class="alert alert-warning" role="alert">Operação inválida.</div>
+<%  } %>
+<div class="crud-actions d-flex flex-wrap gap-3"><a class="btn btn-outline-secondary" href="index.html">Voltar</a>
+<a class="btn btn-outline-secondary" href="../consulta_geral/cli_cons_geral.jsp">Listar clientes</a></div>
+            </div>
+        </div>
+    </main>
+</body>
 </html>

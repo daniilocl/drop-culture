@@ -7,16 +7,28 @@
 <%@page import="java.util.Date"%>
 <%@page import="model.Categoria"%>
 <%@page import="model.DAO.CategoriaDAO"%>
-<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>Drop Culture - Cadastrar Categoria</title>
-    </head>
-    <body>
-        <h2>Controle de Categorias (CRTL)</h2>
-        <%
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drop Culture - Resultado do cadastro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="../../css/crud.css" rel="stylesheet">
+</head>
+<body>
+    <main class="container-fluid crud-container px-0">
+        <div class="crud-heading">
+            <span class="crud-label">DROP CULTURE / CATEGORIAS</span>
+            <h1>Resultado do cadastro.</h1>
+            <p>Confira o resultado da operação.</p>
+        </div>
+        <div class="card crud-panel">
+            <div class="card-body">
+<%
             request.setCharacterEncoding("UTF-8");
 
             String ordemParam = request.getParameter("ordem_exib");
@@ -44,22 +56,9 @@
 
             CategoriaDAO catDAO = new CategoriaDAO();
 
-            if (catDAO.cadastrar(cat) == true) {
-                out.println("<br> <b>Categoria inserida com sucesso!!!</b> ");
-            } else {
-                out.println("<br> <b>Categoria NÃO cadastrada!</b> ");
-            }
-
-            out.println("<br> <b>Nome.............:</b> " + cat.getNome());
-            out.println("<br> <b>Slug.............:</b> " + cat.getSlug());
-            out.println("<br> <b>Descrição........:</b> " + cat.getDesc());
-            out.println("<br> <b>Público-alvo.....:</b> " + cat.getPubl_alvo());
-            out.println("<br> <b>Estilo...........:</b> " + cat.getEstilo());
-            out.println("<br> <b>Imagem URL.......:</b> " + cat.getImg_url());
-            out.println("<br> <b>Ativa............:</b> " + cat.isAtiva());
-            out.println("<br> <b>Ordem exibição...:</b> " + cat.getOrdem_exib());
-        %>
-        <br><br>
-        <a href="cadastrar.html">Voltar</a>
-    </body>
+            if (catDAO.cadastrar(cat) == true) { %><div class="alert alert-success" role="alert">Categoria cadastrada com sucesso!</div><dl class="row mb-0"><dt class="col-sm-4">Identificador</dt><dd class="col-sm-8 text-break"><%= cat.getId() %></dd><dt class="col-sm-4">Nome</dt><dd class="col-sm-8 text-break"><%= (cat.getNome() == null ? "" : cat.getNome()).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;").replace("'", "&#39;") %></dd><dt class="col-sm-4">Slug</dt><dd class="col-sm-8 text-break"><%= (cat.getSlug() == null ? "" : cat.getSlug()).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;").replace("'", "&#39;") %></dd><dt class="col-sm-4">Descrição</dt><dd class="col-sm-8 text-break"><%= (cat.getDesc() == null ? "" : cat.getDesc()).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;").replace("'", "&#39;") %></dd><dt class="col-sm-4">Público-alvo</dt><dd class="col-sm-8 text-break"><%= (cat.getPubl_alvo() == null ? "" : cat.getPubl_alvo()).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;").replace("'", "&#39;") %></dd><dt class="col-sm-4">Estilo</dt><dd class="col-sm-8 text-break"><%= (cat.getEstilo() == null ? "" : cat.getEstilo()).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;").replace("'", "&#39;") %></dd><dt class="col-sm-4">URL da imagem</dt><dd class="col-sm-8 text-break"><%= (cat.getImg_url() == null ? "" : cat.getImg_url()).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;").replace("'", "&#39;") %></dd><dt class="col-sm-4">Ativa</dt><dd class="col-sm-8 text-break"><%= cat.isAtiva() ? "Sim" : "Não" %></dd><dt class="col-sm-4">Ordem de exibição</dt><dd class="col-sm-8 text-break"><%= cat.getOrdem_exib() %></dd></dl><% } else { %><div class="alert alert-danger" role="alert">Categoria não cadastrada.</div><% } %><div class="crud-actions d-flex flex-wrap gap-3"><a class="btn btn-outline-secondary" href="cadastrar.html">Voltar</a></div>
+            </div>
+        </div>
+    </main>
+</body>
 </html>

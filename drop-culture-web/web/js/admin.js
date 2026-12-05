@@ -30,7 +30,7 @@ function alternarSidebar() {
 
 toggleSidebar.addEventListener("click", alternarSidebar);
 
-// Exibe a seção selecionada
+// Exibe a secao selecionada
 function abrirSecao(id) {
 
     sections.forEach(function (section) {
@@ -64,7 +64,7 @@ function abrirSecao(id) {
     window.scrollTo(0, 0);
 }
 
-// Navegação do menu e dos cards
+// Navegacao do menu e dos cards
 sectionButtons.forEach(function (button) {
 
     button.addEventListener("click", function () {
@@ -73,16 +73,21 @@ sectionButtons.forEach(function (button) {
 
 });
 
-// Carrega a operação dentro do painel
+// Carrega a versao atualizada da pagina
 function abrirCrud(url, titulo) {
 
     crudTitle.textContent = titulo;
-    crudFrame.src = url;
+
+    const endereco = new URL(url, window.location.href);
+
+    endereco.searchParams.set("v", Date.now());
+
+    crudFrame.src = endereco.href;
 
     abrirSecao("crud");
 }
 
-// Abre os formulários e consultas dos CRUDs
+// Abre os formularios e consultas dos CRUDs
 crudLinks.forEach(function (link) {
 
     link.addEventListener("click", function (event) {
@@ -98,7 +103,7 @@ crudLinks.forEach(function (link) {
 
 });
 
-// Retorna à seção anterior
+// Retorna a secao anterior
 voltarCrud.addEventListener("click", function () {
 
     crudFrame.src = "about:blank";
@@ -106,7 +111,7 @@ voltarCrud.addEventListener("click", function () {
     abrirSecao(secaoAtual);
 });
 
-// Mantém o menu retraído em telas menores
+// Mantem o menu retraido em telas menores
 if (window.innerWidth <= 768) {
     alternarSidebar();
 }

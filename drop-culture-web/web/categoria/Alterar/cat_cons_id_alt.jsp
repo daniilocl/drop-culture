@@ -6,16 +6,28 @@
 
 <%@page import="model.Categoria"%>
 <%@page import="model.DAO.CategoriaDAO"%>
-<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>Drop Culture - Alterar Categoria</title>
-    </head>
-    <body>
-        <h2>Gerenciamento de Categorias (CRTL) - Consultar Id para Alterar</h2>
-        <%
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drop Culture - Alterar categoria</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="../../css/crud.css" rel="stylesheet">
+</head>
+<body>
+    <main class="container-fluid crud-container px-0">
+        <div class="crud-heading">
+            <span class="crud-label">DROP CULTURE / CATEGORIAS</span>
+            <h1>Alterar categoria.</h1>
+            <p>Confira os dados da categoria.</p>
+        </div>
+        <div class="card crud-panel">
+            <div class="card-body">
+<%
             request.setCharacterEncoding("UTF-8");
 
             int id = Integer.parseInt(request.getParameter("id"));
@@ -23,30 +35,19 @@
             CategoriaDAO catDAO = new CategoriaDAO();
             Categoria cat = catDAO.consultarId(id);
 
-            if (cat == null || cat.getId() == 0) {
-                out.println("<br> <b>Categoria Não encontrada!!!</b> ");
-            } else {
-                out.println("<br> Categoria Localizada! ");
-        %>
-                <form method="post" action="cat_alt.jsp">
-                    <p>Identificador <input type="number" name="id" value="<%=cat.getId()%>" readonly="true"></p>
-                    <p>Nome <input type="text" name="nome" value="<%=cat.getNome()%>" required></p>
-                    <p>Slug <input type="text" name="slug" value="<%=cat.getSlug()%>" required></p>
-                    <p>Descrição <input type="text" name="descricao" value="<%=cat.getDesc() != null ? cat.getDesc() : ""%>"></p>
-                    <p>Público-alvo <input type="text" name="publ_alvo" value="<%=cat.getPubl_alvo() != null ? cat.getPubl_alvo() : ""%>"></p>
-                    <p>Estilo <input type="text" name="estilo" value="<%=cat.getEstilo() != null ? cat.getEstilo() : ""%>"></p>
-                    <p>Imagem URL <input type="text" name="img_url" value="<%=cat.getImg_url() != null ? cat.getImg_url() : ""%>"></p>
-                    <p>Ativa <input type="checkbox" name="ativa" value="true" <%=cat.isAtiva() ? "checked" : ""%>></p>
-                    <p>Ordem de exibição <input type="number" name="ordem_exib" value="<%=cat.getOrdem_exib()%>"></p>
-                    <p>
-                        <input type="submit" value="Alterar">
-                        <input type="reset" value="Limpar">
-                    </p>
-                </form>
-        <%
-            }
-        %>
-        <br>
-        <a href="index.html">Voltar</a>
-    </body>
+            if (cat == null || cat.getId() == 0) { %><div class="alert alert-warning" role="alert">Categoria não encontrada.</div><% } else { %><div class="alert alert-success" role="alert">Categoria localizada.</div><form method="post" action="cat_alt.jsp"><div class="row g-4">
+<div class="col-12 col-md-6"><label class="form-label" for="id">Identificador</label><input class="form-control" id="id" name="id" type="number" value="<%= cat.getId() %>" readonly></div>
+<div class="col-12 col-md-6"><label class="form-label" for="nome">Nome</label><input class="form-control" id="nome" name="nome" type="text" value="<%= (cat.getNome() == null ? "" : cat.getNome()).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;").replace("'", "&#39;") %>" required></div>
+<div class="col-12 col-md-6"><label class="form-label" for="slug">Slug</label><input class="form-control" id="slug" name="slug" type="text" value="<%= (cat.getSlug() == null ? "" : cat.getSlug()).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;").replace("'", "&#39;") %>" required></div>
+<div class="col-12 col-md-6"><label class="form-label" for="descricao">Descrição</label><input class="form-control" id="descricao" name="descricao" type="text" value="<%= (cat.getDesc() == null ? "" : cat.getDesc()).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;").replace("'", "&#39;") %>" ></div>
+<div class="col-12 col-md-6"><label class="form-label" for="publ_alvo">Público-alvo</label><input class="form-control" id="publ_alvo" name="publ_alvo" type="text" value="<%= (cat.getPubl_alvo() == null ? "" : cat.getPubl_alvo()).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;").replace("'", "&#39;") %>" ></div>
+<div class="col-12 col-md-6"><label class="form-label" for="estilo">Estilo</label><input class="form-control" id="estilo" name="estilo" type="text" value="<%= (cat.getEstilo() == null ? "" : cat.getEstilo()).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;").replace("'", "&#39;") %>" ></div>
+<div class="col-12 col-md-6"><label class="form-label" for="img_url">URL da imagem</label><input class="form-control" id="img_url" name="img_url" type="text" value="<%= (cat.getImg_url() == null ? "" : cat.getImg_url()).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;").replace("'", "&#39;") %>" ></div>
+<div class="col-12 col-md-6"><label class="form-label" for="ordem_exib">Ordem de exibição</label><input class="form-control" id="ordem_exib" name="ordem_exib" type="number" value="<%= cat.getOrdem_exib() %>" ></div>
+<div class="col-12"><div class="form-check form-switch"><input type="checkbox" class="form-check-input" id="ativa" name="ativa" value="true" <%= cat.isAtiva() ? "checked" : "" %>><label class="form-check-label" for="ativa">Categoria ativa</label></div></div></div><div class="crud-actions d-flex flex-wrap gap-3"><button type="submit" class="btn btn-primary">Salvar alterações</button>
+<button type="reset" class="btn btn-outline-secondary">Restaurar campos</button></div></form><% } %><div class="crud-actions d-flex flex-wrap gap-3"><a class="btn btn-outline-secondary" href="alterar.html">Voltar</a></div>
+            </div>
+        </div>
+    </main>
+</body>
 </html>
