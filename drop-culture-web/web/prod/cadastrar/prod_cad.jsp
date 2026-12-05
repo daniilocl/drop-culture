@@ -1,14 +1,24 @@
 <%@page import="model.Produto"%>
 <%@page import="model.DAO.ProdutoDAO"%>
-<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
     <head>
         <meta charset="UTF-8">
         <title>Drop Culture - Cadastrar</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+        <link rel="stylesheet" href="../../css/crud.css">
     </head>
     <body>
-        <h2>Controle de Produtos (CADASTRAR)</h2>
+        <main class="container-fluid crud-container px-0">
+        <div class="crud-heading">
+            <span class="crud-label">DROP CULTURE / PRODUTOS</span>
+            <h1>Resultado do cadastro.</h1>
+        </div>
+        <div class="card crud-panel"><div class="card-body">
         <%
             request.setCharacterEncoding("UTF-8");
             try {
@@ -32,18 +42,20 @@
                     );
                     ProdutoDAO prodDAO = new ProdutoDAO();
                     if (prodDAO.cadastrar(prod) == true) {
-                        out.println("<b>Produto inserido com sucesso!!!</b>");
+                        out.println("<div class=\"alert alert-success\" role=\"alert\">Produto inserido com sucesso!!!</div>");
                     } else {
-                        out.println("<b>Produto NÃO cadastrado! Verifique os dados informados.</b>");
+                        out.println("<div class=\"alert alert-danger\" role=\"alert\">Produto N&#195;O cadastrado! Verifique os dados informados.</div>");
                     }
                 } else {
-                    out.println("<b>Operação inválida!</b>");
+                    out.println("<div class=\"alert alert-danger\" role=\"alert\">Opera&#231;&#227;o inv&#225;lida!</div>");
                 }
             } catch (Exception ex) {
-                out.println("<b>Erro ao processar o produto!</b>");
+                out.println("<div class=\"alert alert-danger\" role=\"alert\">Erro ao processar o produto!</div>");
                 System.out.println("Erro: " + ex);
             }
         %>
-        <p><a href="cadastrar.html">Voltar</a></p>
+        <p><a class="btn btn-outline-secondary mt-3" href="cadastrar.html">Voltar</a></p>
+    </div></div>
+        </main>
     </body>
 </html>

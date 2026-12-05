@@ -8,43 +8,44 @@ Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Html.html to edit thi
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Drop Culture - Cadastrar ItemPedido</title>
+      <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../../css/crud.css">
   </head>
   <body>
-    <h2>Cadastrar ItemPedido</h2>
+    <main class="container-fluid crud-container px-0">
+      <div class="crud-heading">
+        <span class="crud-label">DROP CULTURE / ITENS DE PEDIDO</span>
+        <h1>Cadastrar item de pedido</h1>
+      </div>
+      <div class="card crud-panel"><div class="card-body">
     <p>
       O SKU, o nome e o preco sao copiados automaticamente do Produto. O total do pedido sera
       atualizado.
     </p>
     <form method="post" action="item_cad.jsp">
-      <p>
-        <label>
-          ID do pedido
-          <input type="number" name="id_pedido" required min="1" />
-        </label>
-      </p>
-      <p>
-        <label>
-          ID do produto
-          <input type="number" name="id_produto" required min="1" />
-        </label>
-      </p>
-      <p>
-        <label>
-          Quantidade
-          <input type="number" name="quantidade" required min="1" />
-        </label>
-      </p>
-      <p>
-        <label>
-          Desconto por unidade (R$)
-          <input type="number" name="desconto_unitario" required min="0" step="0.01" value="0.00" />
-        </label>
-      </p>
-      <p>
-        <button type="submit">Processar</button>
-        <button type="reset">Limpar</button>
+      <div class="row g-3">
+<div class="col-12 col-md-6 mb-3"><label class="form-label" for="id_pedido">ID do pedido</label>
+        <input class="form-control" id="id_pedido" type="number" name="id_pedido" required min="1" />
+      </div>
+      <div class="col-12 col-md-6 mb-3"><label class="form-label" for="id_produto">ID do produto</label>
+        <input class="form-control" id="id_produto" type="number" name="id_produto" required min="1" />
+      </div>
+      <div class="col-12 col-md-6 mb-3"><label class="form-label" for="quantidade">Quantidade</label>
+        <input class="form-control" id="quantidade" type="number" name="quantidade" required min="1" />
+      </div>
+      <div class="col-12 col-md-6 mb-3"><label class="form-label" for="desconto_unitario">Desconto por unidade (R$)</label>
+        <input class="form-control" id="desconto_unitario" type="number" name="desconto_unitario" required min="0" step="0.01" value="0.00" />
+      </div>
+      </div>
+<p>
+        <button type="submit" class="btn btn-primary">Processar</button>
+        <button type="reset" class="btn btn-outline-secondary">Limpar</button>
       </p>
     </form>
-    <p><a href="../index.html">Voltar ao modulo</a></p>
+    <p><a class="btn btn-outline-secondary" href="../index.html">Voltar ao modulo</a></p>
+      </div></div>
+    </main>
   </body>
 </html>

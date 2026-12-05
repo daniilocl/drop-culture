@@ -4,7 +4,7 @@
     Author     : daniilocl
 --%>
 
-<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@page import="model.ItemPedido"%>
 <%@page import="model.DAO.ItemPedidoDAO"%>
 <%@page import="java.math.BigDecimal"%>
@@ -14,24 +14,34 @@
   <head>
     <meta charset="UTF-8" />
     <title>Drop Culture - Consulta Geral de Itens</title>
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../../css/crud.css">
   </head>
   <body>
-    <h2>Consulta Geral de Itens</h2>
+    <main class="container-fluid crud-container px-0">
+      <div class="crud-heading">
+        <span class="crud-label">DROP CULTURE / ITENS DE PEDIDO</span>
+        <h1>Consulta Geral de Itens</h1>
+      </div>
+      <div class="card crud-panel"><div class="card-body">
     <%
         List<ItemPedido> lista = new ItemPedidoDAO().consultarGeral();
         if (lista == null) {
     %>
-    <p>Erro ao consultar o banco.</p>
+    <div class="alert alert-warning" role="alert">Erro ao consultar o banco.</div>
     <%
         }
         else if (lista.isEmpty()) {
     %>
-    <p>Nenhum item cadastrado.</p>
+    <div class="alert alert-warning" role="alert">Nenhum item cadastrado.</div>
     <%
         }
         else{
     %>
-    <table border="1" cellpadding="5">
+    <div class="table-responsive"><table class="table table-striped table-hover align-middle"><thead>
       <tr>
         <th>ID</th>
         <th>Pedido</th>
@@ -43,7 +53,7 @@
         <th>Desconto un.</th>
         <th>Subtotal</th>
         <th>Acao</th>
-      </tr>
+      </tr></thead><tbody>
       <%
               for (ItemPedido i:lista) {
       %>
@@ -51,22 +61,24 @@
         <td><%=i.getId_item_pedido()%></td>
         <td><%=i.getId_pedido()%></td>
         <td><%=i.getId_produto()%></td>
-        <td><%=i.getSku_snapshot()%></td>
-        <td><%=i.getDescricao_snapshot()%></td>
+        <td><%= (i.getSku_snapshot() == null ? "" : i.getSku_snapshot()).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;").replace("'", "&#39;") %></td>
+        <td><%= (i.getDescricao_snapshot() == null ? "" : i.getDescricao_snapshot()).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;").replace("'", "&#39;") %></td>
         <td><%=i.getQuantidade()%></td>
         <td><%=i.getPreco_unitario()%></td>
         <td><%=i.getDesconto_unitario()%></td>
         <td><%=i.getSubtotal()%></td>
-        <td><a href="../alterar/item_cons_id_alt.jsp?id=<%=i.getId_item_pedido()%>">Editar</a></td>
+        <td><a class="btn btn-outline-secondary" href="../alterar/item_cons_id_alt.jsp?id=<%=i.getId_item_pedido()%>">Editar</a></td>
       </tr>
       <%
               }
       %>
-    </table>
+    </tbody></table></div>
     <p>Total de itens registrados: <%=lista.size()%></p>
     <%
         }
     %>
-    <p><a href="../index.html">Voltar</a></p>
+    <p><a class="btn btn-outline-secondary" href="../index.html">Voltar</a></p>
+      </div></div>
+    </main>
   </body>
 </html>

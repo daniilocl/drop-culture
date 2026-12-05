@@ -8,43 +8,37 @@
 <%@page import="java.util.List"%>
 <%@page import="model.Categoria"%>
 <%@page import="model.DAO.CategoriaDAO"%>
-<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>Drop Culture - Consulta Geral de Categorias</title>
-    </head>
-    <body>
-        <h2>Gerenciamento de Categorias (CRTL) - Consultar Geral</h2>
-        <%
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drop Culture - Categorias cadastradas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="../../css/crud.css" rel="stylesheet">
+</head>
+<body>
+    <main class="container-fluid crud-container px-0">
+        <div class="crud-heading">
+            <span class="crud-label">DROP CULTURE / CATEGORIAS</span>
+            <h1>Categorias cadastradas.</h1>
+            <p>Lista de registros do banco de dados.</p>
+        </div>
+        <div class="card crud-panel">
+            <div class="card-body">
+<%
             request.setCharacterEncoding("UTF-8");
 
             CategoriaDAO catDAO = new CategoriaDAO();
             List<Categoria> lstCat = catDAO.consultarGeral();
 
-            out.println("<br> <b>Lista Simples Geral (Registros)</b> ");
-
-            int nreg = 0;
-            if (lstCat != null) {
-                for (int i = 0; i <= lstCat.size() - 1; i++) {
-                    out.println("<br><br> <b>#</b> " + (i + 1));
-                    out.println("<br> <b>Identificador.....:</b> " + lstCat.get(i).getId());
-                    out.println("<br> <b>Nome.............:</b> " + lstCat.get(i).getNome());
-                    out.println("<br> <b>Slug.............:</b> " + lstCat.get(i).getSlug());
-                    out.println("<br> <b>Descrição........:</b> " + lstCat.get(i).getDesc());
-                    out.println("<br> <b>Público-alvo.....:</b> " + lstCat.get(i).getPubl_alvo());
-                    out.println("<br> <b>Estilo...........:</b> " + lstCat.get(i).getEstilo());
-                    out.println("<br> <b>Imagem URL.......:</b> " + lstCat.get(i).getImg_url());
-                    out.println("<br> <b>Ativa............:</b> " + lstCat.get(i).isAtiva());
-                    out.println("<br> <b>Ordem exibição...:</b> " + lstCat.get(i).getOrdem_exib());
-                    nreg++;
-                }
-            }
-
-            out.println("<br><br> <b>Total de Registros</b>: " + nreg);
-        %>
-        <br><br>
-        <a href="../index.html">Voltar</a>
-    </body>
+            if (lstCat == null) { %><div class="alert alert-warning" role="alert">Não foi possível consultar as categorias.</div><% } else if (lstCat.size() == 0) { %><div class="alert alert-info" role="alert">Nenhuma categoria cadastrada.</div><% } else { %><div class="table-responsive"><table class="table table-striped table-hover align-middle"><thead><tr><th scope="col">ID</th><th scope="col">Nome</th><th scope="col">Slug</th><th scope="col">Descrição</th><th scope="col">Público-alvo</th><th scope="col">Estilo</th><th scope="col">URL da imagem</th><th scope="col">Ativa</th><th scope="col">Ordem</th></tr></thead><tbody><% for (int i = 0; i < lstCat.size(); i++) { Categoria cat = lstCat.get(i); %><tr><td class="text-break"><%= cat.getId() %></td><td class="text-break"><%= (cat.getNome() == null ? "" : cat.getNome()).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;").replace("'", "&#39;") %></td><td class="text-break"><%= (cat.getSlug() == null ? "" : cat.getSlug()).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;").replace("'", "&#39;") %></td><td class="text-break"><%= (cat.getDesc() == null ? "" : cat.getDesc()).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;").replace("'", "&#39;") %></td><td class="text-break"><%= (cat.getPubl_alvo() == null ? "" : cat.getPubl_alvo()).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;").replace("'", "&#39;") %></td><td class="text-break"><%= (cat.getEstilo() == null ? "" : cat.getEstilo()).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;").replace("'", "&#39;") %></td><td class="text-break"><%= (cat.getImg_url() == null ? "" : cat.getImg_url()).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;").replace("'", "&#39;") %></td><td class="text-break"><%= cat.isAtiva() ? "Sim" : "Não" %></td><td class="text-break"><%= cat.getOrdem_exib() %></td></tr><% } %></tbody></table></div><p class="mt-3 mb-0">Total de registros: <%= lstCat.size() %></p><% } %><div class="crud-actions d-flex flex-wrap gap-3"><a class="btn btn-outline-secondary" href="consultar_geral.html">Voltar</a>
+<a class="btn btn-outline-secondary" href="../Cadastrar/cadastrar.html">Nova categoria</a></div>
+            </div>
+        </div>
+    </main>
+</body>
 </html>

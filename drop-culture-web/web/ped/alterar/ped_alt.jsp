@@ -4,7 +4,7 @@
     Author     : daniilocl
 --%>
 
-<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@page import="model.Pedido"%>
 <%@page import="model.DAO.PedidoDAO"%>
 <%@page import="java.math.BigDecimal"%>
@@ -14,9 +14,15 @@
   <head>
     <meta charset="UTF-8" />
     <title>Drop Culture - Alterar Pedido</title>
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/crud.css">
   </head>
   <body>
-    <h2>Alterar Pedido</h2>
+    <main class="container-fluid crud-container px-0">
+    <div class="crud-heading"><span class="crud-label">DROP CULTURE / PEDIDOS</span><h1>Alterar Pedido.</h1></div>
+    <div class="card crud-panel"><div class="card-body">
     <%
         request.setCharacterEncoding("UTF-8");
         try {
@@ -31,24 +37,24 @@
             p.setObservacoes(request.getParameter("observacoes"));
             if (new PedidoDAO().alterar(p)) {
     %>
-    <p><b>Pedido atualizado com sucesso!</b></p>
+    <p class="alert alert-success"><b>Pedido atualizado com sucesso!</b></p>
     <p>
-      <a href="../consultar/ped_cons_id.jsp?id=<%=p.getId_pedido()%>">
+      <a class="btn btn-outline-secondary btn-sm" href="../consultar/ped_cons_id.jsp?id=<%=p.getId_pedido()%>">
         Consultar pedido atualizado
       </a>
     </p>
     <%
             } else {
     %>
-    <p>
-      <b>Pedido nao alterado. Verifique os dados, o ID e se o desconto nao supera o subtotal.</b>
-    </p>
+    <p class="alert alert-danger"><b>Pedido nao alterado. Verifique os dados, o ID e se o desconto nao supera o subtotal.</b></p>
     <%
             }
         } catch (Exception ex) {
-            out.println("<p><b>Dados invalidos ou erro: " + "Confira os dados informados." + "</b></p>");
+            out.println("<p class=\"alert alert-danger\"><b>Dados invalidos ou erro: " + "Confira os dados informados." + "</b></p>");
         }
     %>
-    <p><a href="alterar.html">Voltar</a></p>
+    <p><a class="btn btn-outline-secondary btn-sm" href="alterar.html">Voltar</a></p>
+      </div></div>
+    </main>
   </body>
 </html>
